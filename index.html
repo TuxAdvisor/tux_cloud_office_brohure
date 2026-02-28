@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tux Cloud Office – Tux Advisor</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0088FF;
+    --navy: #0F1735;
+    --orange: #F3A93A;
+    --gray-light: #E7EAF2;
+    --white: #FFFFFF;
+    --blue-mid: #0066CC;
+    --navy-light: #1a2550;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ══════════════ HERO ══════════════ */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 60px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,136,255,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243,169,58,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Grid decorativo */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,136,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,136,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+
+  .logo-svg {
+    width: 60px;
+    height: 60px;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-tux {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 4px;
+  }
+
+  .logo-tux span {
+    color: var(--blue);
+  }
+
+  .logo-advisor {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 6px;
+    margin-top: 2px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.0;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 .accent {
+    color: var(--blue);
+  }
+
+  .hero h1 .accent-orange {
+    color: var(--orange);
+  }
+
+  .hero-sub {
+    font-size: clamp(14px, 1.5vw, 18px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .hero-aws {
+    position: absolute;
+    bottom: 40px;
+    right: 60px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.6;
+  }
+
+  .hero-aws span {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .aws-logo {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: 1px;
+  }
+
+  /* ══════════════ INTRO STRIP ══════════════ */
+  .intro-strip {
+    background: var(--blue);
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .intro-strip p {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.6;
+    max-width: 900px;
+  }
+
+  .intro-strip p em {
+    font-style: normal;
+    color: var(--navy);
+    background: var(--orange);
+    padding: 0 6px;
+    border-radius: 3px;
+  }
+
+  /* ══════════════ PLANES ══════════════ */
+  .plans-section {
+    padding: 80px 60px;
+    background: var(--white);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    font-weight: 400;
+    color: #6b7280;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .plan-card {
+    border-radius: 20px;
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+    height: 100%;
+  }
+
+  .plan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(15,23,53,0.15);
+  }
+
+  .plan-card.start {
+    background: var(--gray-light);
+    border: 2px solid transparent;
+  }
+
+  .plan-card.business {
+    background: var(--navy);
+    border: 2px solid rgba(0,136,255,0.2);
+  }
+
+  .plan-card.enterprise {
+    background: var(--navy);
+    border: 2px solid rgba(0,136,255,0.4);
+  }
+
+  .plan-card.cloud-dept {
+    background: var(--blue);
+    border: 2px solid var(--blue);
+    position: relative;
+  }
+
+  .plan-card.cloud-dept::before {
+    content: 'MÁS POPULAR';
+    position: absolute;
+    top: 18px; right: -1px;
+    background: var(--orange);
+    color: var(--navy);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 6px 0 0 6px;
+  }
+
+  .plan-indicator {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .start .plan-indicator { background: rgba(34,197,94,0.12); }
+  .business .plan-indicator { background: rgba(0,136,255,0.15); }
+  .enterprise .plan-indicator { background: rgba(239,68,68,0.15); }
+  .cloud-dept .plan-indicator { background: rgba(255,255,255,0.15); }
+
+  .plan-name {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .start .plan-name { color: #6b7280; }
+  .business .plan-name, .enterprise .plan-name { color: rgba(255,255,255,0.5); }
+  .cloud-dept .plan-name { color: rgba(255,255,255,0.7); }
+
+  .plan-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .start .plan-title { color: var(--navy); }
+  .business .plan-title, .enterprise .plan-title { color: var(--white); }
+  .cloud-dept .plan-title { color: var(--white); }
+
+  .plan-tagline {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .start .plan-tagline { color: #6b7280; }
+  .business .plan-tagline, .enterprise .plan-tagline { color: rgba(255,255,255,0.55); }
+  .cloud-dept .plan-tagline { color: rgba(255,255,255,0.8); }
+
+  .plan-divider {
+    height: 1px;
+    margin-bottom: 22px;
+  }
+
+  .start .plan-divider { background: rgba(15,23,53,0.1); }
+  .business .plan-divider, .enterprise .plan-divider { background: rgba(255,255,255,0.1); }
+  .cloud-dept .plan-divider { background: rgba(255,255,255,0.2); }
+
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .plan-features li {
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .start .plan-features li { color: #374151; }
+  .business .plan-features li, .enterprise .plan-features li { color: rgba(255,255,255,0.75); }
+  .cloud-dept .plan-features li { color: rgba(255,255,255,0.9); }
+
+  .feat-icon {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 8px;
+    margin-top: 1px;
+  }
+
+  .start .feat-icon { background: rgba(34,197,94,0.15); color: #22c55e; }
+  .business .feat-icon { background: rgba(0,136,255,0.2); color: var(--blue); }
+  .enterprise .feat-icon { background: rgba(239,68,68,0.2); color: #ef4444; }
+  .cloud-dept .feat-icon { background: rgba(255,255,255,0.2); color: var(--white); }
+
+  .plan-for {
+    margin-top: 24px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .start .plan-for { background: rgba(15,23,53,0.06); color: var(--navy); }
+  .business .plan-for { background: rgba(0,136,255,0.12); color: rgba(255,255,255,0.7); }
+  .enterprise .plan-for { background: rgba(239,68,68,0.12); color: rgba(255,255,255,0.7); }
+  .cloud-dept .plan-for { background: rgba(255,255,255,0.15); color: var(--white); }
+
+  .plan-for strong {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 4px;
+  }
+
+  /* ══════════════ FEATURES TABLE ══════════════ */
+  .features-section {
+    background: var(--gray-light);
+    padding: 80px 60px;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 48px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .compare-table thead tr {
+    background: var(--navy);
+  }
+
+  .compare-table thead th {
+    padding: 18px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .compare-table thead th:first-child {
+    text-align: left;
+    color: rgba(255,255,255,0.4);
+    padding-left: 24px;
+  }
+
+  .compare-table thead th.col-start { color: #86efac; }
+  .compare-table thead th.col-biz { color: #93c5fd; }
+  .compare-table thead th.col-ent { color: #fca5a5; }
+  .compare-table thead th.col-cloud { color: var(--orange); }
+
+  .compare-table tbody tr {
+    border-bottom: 1px solid rgba(15,23,53,0.06);
+    transition: background 0.2s;
+  }
+
+  .compare-table tbody tr:hover {
+    background: rgba(0,136,255,0.04);
+  }
+
+  .compare-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .compare-table tbody td {
+    padding: 14px 16px;
+    font-size: 12.5px;
+    text-align: center;
+    color: var(--navy);
+  }
+
+  .compare-table tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+    padding-left: 24px;
+    color: #374151;
+  }
+
+  .check { color: var(--blue); font-size: 16px; }
+  .cross { color: #d1d5db; font-size: 16px; }
+  .partial { color: var(--orange); font-size: 12px; font-weight: 700; }
+
+  .table-category {
+    background: rgba(15,23,53,0.04) !important;
+  }
+
+  .table-category td {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    color: var(--blue) !important;
+    padding: 10px 24px !important;
+    text-align: left !important;
+  }
+
+  /* ══════════════ MIGRATION NOTE ══════════════ */
+  .migration-section {
+    background: var(--navy);
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .migration-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    background: rgba(243,169,58,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    border: 1px solid rgba(243,169,58,0.3);
+  }
+
+  .migration-text h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .migration-text p {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    max-width: 700px;
+  }
+
+  .migration-text p strong {
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  /* ══════════════ WHY TUX ══════════════ */
+  .why-section {
+    padding: 80px 60px;
+    background: var(--white);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .why-card {
+    padding: 32px;
+    border-radius: 16px;
+    border: 1.5px solid var(--gray-light);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .why-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+  }
+
+  .why-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(0,136,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .why-card h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .why-card p {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.7;
+  }
+
+  /* ══════════════ SLA ══════════════ */
+  .sla-strip {
+    background: var(--gray-light);
+    padding: 40px 60px;
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .sla-item {
+    flex: 1;
+    min-width: 160px;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+  }
+
+  .sla-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 20%; bottom: 20%;
+    width: 1px;
+    background: rgba(15,23,53,0.1);
+  }
+
+  .sla-plan {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .sla-value {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .sla-desc {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 400;
+  }
+
+  /* ══════════════ CTA ══════════════ */
+  .cta-section {
+    background: var(--navy);
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,136,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 18px;
+    position: relative;
+  }
+
+  .cta-section h2 span { color: var(--blue); }
+
+  .cta-section p {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 16px 36px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,136,255,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 16px 36px;
+    border-radius: 100px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.5);
+    color: var(--white);
+  }
+
+  /* ══════════════ FOOTER ══════════════ */
+  .footer {
+    background: #080d1f;
+    padding: 32px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-logo-text .tux-f {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 3px;
+  }
+
+  .footer-logo-text .tux-f span { color: var(--blue); }
+
+  .footer-logo-text .adv-f {
+    font-size: 8px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 5px;
+  }
+
+  .footer-contact {
+    text-align: center;
+  }
+
+  .footer-contact a {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+    margin-bottom: 4px;
+  }
+
+  .footer-contact a:hover { color: var(--blue); }
+
+  .footer-right {
+    text-align: right;
+  }
+
+  .footer-right p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    font-weight: 400;
+  }
+
+  .footer-partner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    background: rgba(243,169,58,0.1);
+    border: 1px solid rgba(243,169,58,0.2);
+    border-radius: 100px;
+    padding: 3px 12px;
+  }
+
+  .footer-partner span {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--orange);
+    letter-spacing: 1px;
+  }
+
+  /* ══════════════ RESPONSIVE ══════════════ */
+  @media (max-width: 900px) {
+    .hero, .plans-section, .features-section,
+    .migration-section, .why-section, .cta-section, .footer { padding: 60px 28px; }
+    .intro-strip, .sla-strip { padding: 24px 28px; }
+
+    .plans-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    .footer { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-right { text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .plans-grid { grid-template-columns: 1fr; }
+    .hero { min-height: auto; padding: 60px 24px; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+
+    <div class="logo-area">
+      <!-- Full Tux Advisor logo SVG (real brand asset) -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="240 370 580 340" style="height:56px;width:auto;display:block;" 
+preserveAspectRatio="xMidYMid meet">
+        <g transform="translate(0,1042) scale(0.1,-0.1)" fill="#ffffff" stroke="none">
+          <path d="M2614 6550 c-50 -20 -54 -40 -54 -252 0 -194 0 -197 24 -225 l24 -28 294 -3 c188 -1 301 -6 314 -13 42 -22 44 -40 44 
+-503 0 -243 3 -565 7 -715 5 -238 8 -276 24 -294 17 -22 24 -22 317 -25 l300 -3 28 25 29 24 3 730 c2 725 3 729 23 748 19 18 45 19 330 24 
+305 5 309 5 331 28 22 22 23 27 23 232 0 205 -1 210 -23 232 l-23 23 -997 2 c-549 1 -1007 -2 -1018 -7z"/>
+          <path d="M6185 6545 c-22 -8 -41 -15 -42 -15 -1 0 -9 -13 -18 -30 -17 -34 -19 -73 -5 -100 6 -11 144 -194 307 -407 163 -213 303 
+-400 311 -416 8 -15 11 -39 7 -55 -3 -15 -150 -211 -326 -437 -176 -225 -325 -418 -331 -429 -20 -37 -12 -87 21 -120 l31 -31 264 0 c250 0 
+265 1 286 20 12 11 98 126 191 256 95 132 180 241 195 249 34 19 97 17 128 -3 13 -9 101 -123 195 -254 94 -130 184 -245 199 -255 24 -16 53 
+-18 275 -18 273 0 293 4 322 60 18 35 19 67 2 96 -7 11 -159 210 -339 441 -180 230 -329 430 -333 444 -3 14 -2 37 4 51 6 15 138 190 294 390 
+349 445 340 433 333 478 -7 47 -53 87 -109 95 -24 4 -132 5 -238 3 -150 -2 -199 -7 -217 -18 -13 -8 -95 -112 -183 -231 -88 -119 -168 -224 
+-178 -233 -26 -24 -93 -32 -132 -16 -23 10 -77 74 -201 239 -93 124 -181 233 -196 241 -40 22 -460 26 -517 5z"/>
+          <path d="M5234 6530 c-99 -26 -168 -63 -235 -127 -128 -122 -167 -288 -104 -439 l16 -38 -36 -36 c-19 -20 -92 -67 -161 -106 -193 
+-106 -272 -188 -315 -324 -25 -78 -29 -226 -9 -342 l13 -78 53 0 c55 0 103 15 105 34 1 6 2 81 3 166 1 134 4 159 20 187 11 17 30 36 42 42 
+40 18 44 -9 44 -266 0 -168 5 -258 15 -306 20 -96 76 -197 144 -259 115 -105 253 -141 546 -141 287 0 434 41 546 153 31 31 70 83 87 116 55 
+109 62 157 62 421 0 227 1 240 20 261 25 27 42 28 64 3 26 -29 36 -80 40 -201 3 -105 5 -114 29 -138 21 -20 36 -26 74 -26 l47 -1 9 55 c13 
+80 1 263 -22 352 -25 98 -52 149 -109 210 -50 54 -83 73 -188 113 -77 29 -160 79 -174 105 -6 11 -2 38 11 81 43 134 8 276 -92 383 -132 142 
+-345 199 -545 146z m14 -193 c49 -24 63 -88 41 -196 -14 -69 4 -125 46 -141 44 -17 100 -12 129 11 31 24 33 59 11 133 -28 93 -12 161 45 191 
+103 53 187 -28 198 -192 6 -99 -10 -152 -65 -208 -65 -67 -108 -80 -264 -80 -131 0 -137 1 -195 30 -110 56 -157 168 -134 314 6 42 19 87 27 
+101 35 55 95 69 161 37z m188 -252 c32 -49 -23 -104 -75 -75 -20 10 -26 27 -21 60 6 46 69 56 96 15z m-311 -351 c80 -37 163 -54 260 -54 130 
+0 247 36 327 100 20 17 40 30 43 30 3 0 5 -199 3 -442 -3 -436 -3 -444 -25 -485 -32 -58 -87 -100 -165 -124 -59 -18 -87 -20 -220 -17 -180 5 
+-240 22 -307 90 -69 69 -71 81 -71 575 l0 433 53 -41 c28 -23 75 -52 102 -65z"/>
+          <path d="M5136 6235 c-12 -32 -6 -55 19 -71 33 -21 72 -6 81 31 8 32 -10 55 -28 37 -17 -17 -45 -15 -56 4 -8 15 -10 15 -16 -1z"/>
+          <path d="M5536 6235 c-11 -29 -7 -51 14 -70 27 -25 71 -10 84 28 12 33 -6 59 -26 39 -17 -17 -45 -15 -56 4 -8 15 -10 15 -16 
+-1z"/>
+          <!-- ADVISOR text row -->
+          <path d="M5969 4136 c-61 -16 -105 -49 -129 -96 -37 -72 -20 -157 41 -203 34 -25 52 -32 221 -82 66 -19 92 -32 112 -56 34 -40 34 
+-88 1 -128 -36 -41 -82 -54 -179 -49 -79 5 -121 18 -179 55 -24 16 -29 16 -37 3 -25 -40 4 -69 104 -103 64 -22 197 -22 259 -1 120 41 164 
+179 86 268 -33 39 -72 56 -190 86 -137 35 -189 72 -189 133 0 43 25 82 67 103 56 28 181 25 248 -5 47 -21 50 -21 62 -5 18 24 16 31 -9 48 
+-62 40 -201 56 -289 32z"/>
+          <path d="M3070 3803 c-84 -186 -155 -341 -157 -345 -2 -5 13 -8 34 -8 l38 0 39 90 39 90 194 0 194 0 41 -90 c41 -90 41 -90 78 -90 
+l38 0 -157 343 -157 342 -35 3 -35 3 -154 -338z m274 69 c42 -95 76 -175 76 -177 0 -3 -73 -5 -161 -5 -149 0 -161 1 -157 18 12 44 153 351 
+159 344 4 -4 41 -85 83 -180z"/>
+          <path d="M3780 3794 l0 -346 188 4 c226 5 274 19 358 102 66 67 94 138 94 241 0 126 -46 216 -143 280 -76 50 -153 65 -339 65 
+l-158 0 0 -346z m335 275 c147 -27 234 -126 235 -268 0 -88 -16 -135 -67 -191 -68 -76 -119 -93 -290 -98 l-143 -4 0 286 0 286 103 0 c57 0 
+130 -5 162 -11z"/>
+          <path d="M4590 4136 c0 -2 67 -157 150 -343 l149 -338 38 0 37 0 148 335 c81 184 148 338 148 342 0 4 -15 8 -33 8 l-33 0 -130 
+-295 c-71 -162 -132 -294 -135 -295 -3 0 -64 133 -135 295 l-129 295 -37 0 c-21 0 -38 -2 -38 -4z"/>
+          <path d="M5520 3795 l0 -345 35 0 35 0 0 345 0 345 -35 0 -35 0 0 -345z"/>
+          <path d="M6653 4126 c-174 -56 -274 -239 -229 -416 42 -165 171 -262 346 -262 154 1 274 73 333 201 32 69 31 227 -1 292 -37 75 
+-87 125 -160 161 -58 29 -77 33 -157 35 -55 2 -106 -3 -132 -11z m217 -62 c74 -22 152 -100 174 -174 62 -209 -81 -393 -294 -378 -172 13 
+-291 160 -262 326 30 181 198 281 382 226z"/>
+          <path d="M7290 3796 l0 -346 35 0 35 0 0 110 0 111 122 -3 122 -3 64 -90 c35 -49 70 -98 77 -108 9 -13 23 -17 50 -15 l37 3 -82 
+114 c-60 84 -78 116 -68 121 105 60 131 96 136 190 7 117 -33 188 -130 231 -47 21 -71 24 -225 27 l-173 4 0 -346z m371 256 c67 -34 84 -63 
+84 -149 0 -83 -17 -114 -81 -147 -32 -18 -61 -22 -171 -24 l-133 -4 0 178 0 177 128 -5 c106 -4 137 -8 173 -26z"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1>
+      Tu infraestructura<br>
+      cloud, <span class="accent">gestionada</span><br>
+      <span class="accent-orange">sin complicaciones.</span>
+    </h1>
+    <p class="hero-sub">
+      Tux Cloud Office es el portafolio de servicios administrados de nube de Tux Advisor. Desde visibilidad financiera hasta 
+convertirte en el Área Cloud completa de tu empresa.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Planes disponibles</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">AWS</span>
+        <span class="stat-label">Partner oficial Colombia</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">TIER IV</span>
+        <span class="stat-label">Infraestructura Colombia</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-aws">
+    <span>Partner oficial</span>
+    <div class="aws-logo">▲ AWS</div>
+  </div>
+</section>
+
+<!-- ══════════════ INTRO STRIP ══════════════ -->
+<div class="intro-strip">
+  <p>
+    ¿Tu empresa usa la nube pero no tiene quién la gestione bien? Con Tux Cloud Office tienes el nivel de soporte que necesitas: desde 
+<em>consolidación de facturación</em> hasta un equipo técnico completo que opera como tu <em>Área Cloud interna</em>.
+  </p>
+</div>
+
+<!-- ══════════════ PLANES ══════════════ -->
+<section class="plans-section">
+  <div class="section-label">Portafolio de Planes</div>
+  <h2 class="section-title">Elige el nivel de soporte<br>que tu empresa necesita</h2>
+  <p class="section-desc">Cada plan está diseñado para un momento específico del crecimiento tecnológico de tu empresa. Escala cuando 
+estés listo.</p>
+
+  <div class="plans-grid">
+
+    <!-- START -->
+    <div class="plan-card start">
+      <div class="plan-indicator">📈</div>
+      <div class="plan-name">Start</div>
+      <div class="plan-title">Control y Visibilidad</div>
+      <div class="plan-tagline">Para equipos con capacidad técnica interna que necesitan orden financiero y monitoreo de su nube.</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-icon">✓</span> Facturación de infraestructura (AWS o TIER IV)</li>
+        <li><span class="feat-icon">✓</span> Consolidación y gestión de facturas cloud</li>
+        <li><span class="feat-icon">✓</span> Informe mensual de costos y optimización</li>
+        <li><span class="feat-icon">✓</span> Monitoreo básico y alertas</li>
+        <li><span class="feat-icon">✓</span> Soporte ante incidentes (alertamiento)</li>
+        <li><span class="feat-icon">✓</span> SLA básico</li>
+      </ul>
+      <div class="plan-for">
+        <strong>Ideal para</strong>
+        Empresas que ya tienen técnico interno y solo necesitan visibilidad y orden financiero en la nube.
+      </div>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="plan-card business">
+      <div class="plan-indicator">🧭</div>
+      <div class="plan-name">Business</div>
+      <div class="plan-title">Acompañamiento Estratégico</div>
+      <div class="plan-tagline">Para equipos en crecimiento que necesitan un arquitecto consultivo a su lado.</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-icon">✓</span> Todo lo de Start, más:</li>
+        <li><span class="feat-icon">✓</span> 6 horas de consultoría mensual</li>
+        <li><span class="feat-icon">✓</span> Asesoría en nuevos despliegues</li>
+        <li><span class="feat-icon">✓</span> Diseño arquitectónico (revisión y recomendaciones)</li>
+        <li><span class="feat-icon">✓</span> Soporte técnico con orientación ante incidentes</li>
+        <li><span class="feat-icon">✓</span> SLA medio</li>
+      </ul>
+      <div class="plan-for">
+        <strong>Ideal para</strong>
+        Empresas con equipo técnico que requieren guía experta y apoyo estratégico en proyectos cloud.
+      </div>
+    </div>
+
+    <!-- ENTERPRISE -->
+    <div class="plan-card enterprise">
+      <div class="plan-indicator">⚡</div>
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-title">Soporte Técnico Activo</div>
+      <div class="plan-tagline">Tux como extensión técnica de tu equipo. Intervención directa ante incidentes críticos.</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-icon">✓</span> Todo lo de Business, más:</li>
+        <li><span class="feat-icon">✓</span> 6 horas consultoría + intervención directa</li>
+        <li><span class="feat-icon">✓</span> Hands-on: diseño + validación técnica</li>
+        <li><span class="feat-icon">✓</span> Gestión IAM y gobierno básico</li>
+        <li><span class="feat-icon">✓</span> Gestión de cambios limitada</li>
+        <li><span class="feat-icon">✓</span> Responsable arquitectura compartida · SLA alto</li>
+      </ul>
+      <div class="plan-for">
+        <strong>Ideal para</strong>
+        Empresas que necesitan respaldo técnico real sin contratar un DevOps senior a tiempo completo.
+      </div>
+    </div>
+
+    <!-- CLOUD DEPT -->
+    <div class="plan-card cloud-dept">
+      <div class="plan-indicator">🏛️</div>
+      <div class="plan-name">Cloud Department</div>
+      <div class="plan-title">Área Cloud Externalizada</div>
+      <div class="plan-tagline">Full outsourcing. Tux Advisor se convierte oficialmente en el Área Cloud de tu empresa.</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-icon">✓</span> Consultoría ilimitada dentro del alcance</li>
+        <li><span class="feat-icon">✓</span> Arquitectura completa gestionada</li>
+        <li><span class="feat-icon">✓</span> Gestión completa de incidentes</li>
+        <li><span class="feat-icon">✓</span> IAM, gobierno y change management formal</li>
+        <li><span class="feat-icon">✓</span> Plataforma de tickets propia</li>
+        <li><span class="feat-icon">✓</span> Tux Advisor como responsable · SLA empresarial</li>
+      </ul>
+      <div class="plan-for">
+        <strong>Ideal para</strong>
+        Empresas sin área cloud, sin DevOps, sin arquitecto. Tú no contratas equipo, nosotros somos tu equipo.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ COMPARE TABLE ══════════════ -->
+<section class="features-section">
+  <div class="section-label">Comparativa de Planes</div>
+  <h2 class="section-title">Todo en un vistazo</h2>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Característica</th>
+        <th class="col-start">🟢 Start</th>
+        <th class="col-biz">🔵 Business</th>
+        <th class="col-ent">🔴 Enterprise</th>
+        <th class="col-cloud">🟣 Cloud Dept.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="table-category"><td colspan="5">Gestión Financiera</td></tr>
+      <tr>
+        <td>Facturación infraestructura (AWS / TIER IV)</td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+      </tr>
+      <tr>
+        <td>Consolidación y gestión de facturas cloud</td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+      </tr>
+      <tr>
+        <td>Informe mensual de costos y optimización</td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+      </tr>
+
+      <tr class="table-category"><td colspan="5">Monitoreo y Soporte</td></tr>
+      <tr>
+        <td>Monitoreo básico y alertas</td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+      </tr>
+      <tr>
+        <td>Soporte ante incidentes</td>
+        <td>Alertamiento</td>
+        <td>Orientación técnica</td>
+        <td>Intervención directa</td>
+        <td>Gestión completa</td>
+      </tr>
+      <tr>
+        <td>Intervención técnica hands-on</td>
+        <td><span class="cross">—</span></td>
+        <td><span class="cross">—</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+      </tr>
+      <tr>
+        <td>Plataforma de tickets</td>
+        <td><span class="cross">—</span></td>
+        <td><span class="cross">—</span></td>
+        <td><span class="cross">—</span></td>
+        <td><span class="check">✓</span></td>
+      </tr>
+
+      <tr class="table-category"><td colspan="5">Consultoría y Arquitectura</td></tr>
+      <tr>
+        <td>Acompañamiento consultivo mensual</td>
+        <td><span class="cross">—</span></td>
+        <td>6 horas</td>
+        <td>6 horas</td>
+        <td>Ilimitado</td>
+      </tr>
+      <tr>
+        <td>Asesoría en nuevos despliegues</td>
+        <td><span class="cross">—</span></td>
+        <td><span class="partial">Consultivo</span></td>
+        <td><span class="partial">Consultivo + Ejecución</span></td>
+        <td>Ejecución directa</td>
+      </tr>
+      <tr>
+        <td>Diseño arquitectónico</td>
+        <td><span class="cross">—</span></td>
+        <td>Revisión y recomend.</td>
+        <td>Diseño + validación</td>
+        <td>Arquitectura completa</td>
+      </tr>
+
+      <tr class="table-category"><td colspan="5">Gobierno y Administración</td></tr>
+      <tr>
+        <td>Gestión IAM y gobierno básico</td>
+        <td><span class="cross">—</span></td>
+        <td><span class="cross">—</span></td>
+        <td><span class="check">✓</span></td>
+        <td><span class="check">✓</span></td>
+      </tr>
+      <tr>
+        <td>Gestión de cambios (change management)</td>
+        <td><span class="cross">—</span></td>
+        <td><span class="cross">—</span></td>
+        <td><span class="partial">Limitado</span></td>
+        <td>Formal con tickets</td>
+      </tr>
+      <tr>
+        <td>Administración integral de la nube</td>
+        <td><span class="cross">—</span></td>
+        <td><span class="cross">—</span></td>
+        <td><span class="partial">Parcial</span></td>
+        <td>Total</td>
+      </tr>
+      <tr>
+        <td>Responsable de la arquitectura cloud</td>
+        <td><span class="cross">—</span></td>
+        <td><span class="cross">—</span></td>
+        <td>Compartido</td>
+        <td><strong>Tux Advisor</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════════ MIGRATION NOTE ══════════════ -->
+<div class="migration-section">
+  <div class="migration-icon">🚀</div>
+  <div class="migration-text">
+    <h3>¿Necesitas migrar a la nube?</h3>
+    <p>
+      Los proyectos de migración se ejecutan como <strong>proyectos adicionales</strong> al plan contratado, con inversión diferida a lo 
+largo del tiempo del contrato. Así tu empresa puede migrar sin un desembolso inmediato de alto impacto, distribuyendo el costo de forma 
+inteligente.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════ SLA ══════════════ -->
+<div class="sla-strip">
+  <div class="sla-item">
+    <div class="sla-plan" style="color:#22c55e;">🟢 Start</div>
+    <div class="sla-value">Básico</div>
+    <div class="sla-desc">Alertamiento y visibilidad</div>
+  </div>
+  <div class="sla-item">
+    <div class="sla-plan" style="color:#0088FF;">🔵 Business</div>
+    <div class="sla-value">Medio</div>
+    <div class="sla-desc">Orientación y consultoría</div>
+  </div>
+  <div class="sla-item">
+    <div class="sla-plan" style="color:#ef4444;">🔴 Enterprise</div>
+    <div class="sla-value">Alto</div>
+    <div class="sla-desc">Intervención técnica directa</div>
+  </div>
+  <div class="sla-item">
+    <div class="sla-plan" style="color:#F3A93A;">🟣 Cloud Dept.</div>
+    <div class="sla-value">Empresarial</div>
+    <div class="sla-desc">Gestión completa garantizada</div>
+  </div>
+</div>
+
+<!-- ══════════════ WHY TUX ══════════════ -->
+<section class="why-section">
+  <div class="section-label">¿Por qué Tux Advisor?</div>
+  <h2 class="section-title">La nube es compleja.<br>Nosotros la simplificamos.</h2>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <h4>Partner Oficial AWS en Colombia</h4>
+      <p>Tenemos la certificación y la experiencia para gestionar tu infraestructura directamente con AWS, con acceso a soporte y 
+beneficios exclusivos.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📊</div>
+      <h4>Optimización Continua de Costos</h4>
+      <p>Cada mes recibes un informe detallado de tu consumo cloud con recomendaciones concretas para reducir costos sin sacrificar 
+rendimiento.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <h4>Gobierno y Seguridad</h4>
+      <p>Desde la gestión de identidades (IAM) hasta el gobierno completo de la nube, aseguramos que tu infraestructura cumpla con los 
+estándares más exigentes.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h4>Respuesta Ante Incidentes</h4>
+      <p>No solo te alertamos: en los planes superiores intervenimos directamente para resolver incidentes críticos antes de que 
+impacten tu operación.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏗️</div>
+      <h4>Arquitectura Cloud de Primer Nivel</h4>
+      <p>Nuestros arquitectos diseñan, validan y gestionan la infraestructura de tu empresa con las mejores prácticas de la 
+industria.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <h4>Escalabilidad sin Fricción</h4>
+      <p>Empieza en el plan que necesitas hoy y escala cuando tu empresa crezca. Sin penalizaciones, sin burocracia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<section class="cta-section">
+  <h2>Tu empresa merece<br><span>un área cloud profesional.</span></h2>
+  <p>Conversemos sobre qué plan se adapta mejor a tu momento actual y cómo podemos ayudarte a crecer con la nube.</p>
+  <div class="cta-contact" 
+style="display:flex;justify-content:center;align-items:center;gap:0;flex-wrap:wrap;position:relative;margin-top:8px;">
+    <div style="text-align:center;padding:20px 40px;">
+      <div 
+style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:6px;">Correo</div>
+      <div style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.85);">ceo@tuxadvisor.com</div>
+    </div>
+    <div style="width:1px;height:40px;background:rgba(255,255,255,0.1);"></div>
+    <div style="text-align:center;padding:20px 40px;">
+      <div 
+style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:6px;">Teléfono</div>
+      <div style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.85);">+57 311 728 9578</div>
+    </div>
+    <div style="width:1px;height:40px;background:rgba(255,255,255,0.1);"></div>
+    <div style="text-align:center;padding:20px 40px;">
+      <div 
+style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:6px;">Web</div>
+      <div style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.85);">www.tuxadvisor.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer">
+  <div class="footer-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="240 370 580 340" style="height:36px;width:auto;display:block;" 
+preserveAspectRatio="xMidYMid meet">
+      <g transform="translate(0,1042) scale(0.1,-0.1)" fill="#ffffff" stroke="none">
+        <path d="M2614 6550 c-50 -20 -54 -40 -54 -252 0 -194 0 -197 24 -225 l24 -28 294 -3 c188 -1 301 -6 314 -13 42 -22 44 -40 44 -503 
+0 -243 3 -565 7 -715 5 -238 8 -276 24 -294 17 -22 24 -22 317 -25 l300 -3 28 25 29 24 3 730 c2 725 3 729 23 748 19 18 45 19 330 24 305 5 
+309 5 331 28 22 22 23 27 23 232 0 205 -1 210 -23 232 l-23 23 -997 2 c-549 1 -1007 -2 -1018 -7z"/>
+        <path d="M6185 6545 c-22 -8 -41 -15 -42 -15 -1 0 -9 -13 -18 -30 -17 -34 -19 -73 -5 -100 6 -11 144 -194 307 -407 163 -213 303 
+-400 311 -416 8 -15 11 -39 7 -55 -3 -15 -150 -211 -326 -437 -176 -225 -325 -418 -331 -429 -20 -37 -12 -87 21 -120 l31 -31 264 0 c250 0 
+265 1 286 20 12 11 98 126 191 256 95 132 180 241 195 249 34 19 97 17 128 -3 13 -9 101 -123 195 -254 94 -130 184 -245 199 -255 24 -16 53 
+-18 275 -18 273 0 293 4 322 60 18 35 19 67 2 96 -7 11 -159 210 -339 441 -180 230 -329 430 -333 444 -3 14 -2 37 4 51 6 15 138 190 294 390 
+349 445 340 433 333 478 -7 47 -53 87 -109 95 -24 4 -132 5 -238 3 -150 -2 -199 -7 -217 -18 -13 -8 -95 -112 -183 -231 -88 -119 -168 -224 
+-178 -233 -26 -24 -93 -32 -132 -16 -23 10 -77 74 -201 239 -93 124 -181 233 -196 241 -40 22 -460 26 -517 5z"/>
+        <path d="M5234 6530 c-99 -26 -168 -63 -235 -127 -128 -122 -167 -288 -104 -439 l16 -38 -36 -36 c-19 -20 -92 -67 -161 -106 -193 
+-106 -272 -188 -315 -324 -25 -78 -29 -226 -9 -342 l13 -78 53 0 c55 0 103 15 105 34 1 6 2 81 3 166 1 134 4 159 20 187 11 17 30 36 42 42 
+40 18 44 -9 44 -266 0 -168 5 -258 15 -306 20 -96 76 -197 144 -259 115 -105 253 -141 546 -141 287 0 434 41 546 153 31 31 70 83 87 116 55 
+109 62 157 62 421 0 227 1 240 20 261 25 27 42 28 64 3 26 -29 36 -80 40 -201 3 -105 5 -114 29 -138 21 -20 36 -26 74 -26 l47 -1 9 55 c13 
+80 1 263 -22 352 -25 98 -52 149 -109 210 -50 54 -83 73 -188 113 -77 29 -160 79 -174 105 -6 11 -2 38 11 81 43 134 8 276 -92 383 -132 142 
+-345 199 -545 146z m14 -193 c49 -24 63 -88 41 -196 -14 -69 4 -125 46 -141 44 -17 100 -12 129 11 31 24 33 59 11 133 -28 93 -12 161 45 191 
+103 53 187 -28 198 -192 6 -99 -10 -152 -65 -208 -65 -67 -108 -80 -264 -80 -131 0 -137 1 -195 30 -110 56 -157 168 -134 314 6 42 19 87 27 
+101 35 55 95 69 161 37z m188 -252 c32 -49 -23 -104 -75 -75 -20 10 -26 27 -21 60 6 46 69 56 96 15z m-311 -351 c80 -37 163 -54 260 -54 130 
+0 247 36 327 100 20 17 40 30 43 30 3 0 5 -199 3 -442 -3 -436 -3 -444 -25 -485 -32 -58 -87 -100 -165 -124 -59 -18 -87 -20 -220 -17 -180 5 
+-240 22 -307 90 -69 69 -71 81 -71 575 l0 433 53 -41 c28 -23 75 -52 102 -65z"/>
+        <path d="M5969 4136 c-61 -16 -105 -49 -129 -96 -37 -72 -20 -157 41 -203 34 -25 52 -32 221 -82 66 -19 92 -32 112 -56 34 -40 34 
+-88 1 -128 -36 -41 -82 -54 -179 -49 -79 5 -121 18 -179 55 -24 16 -29 16 -37 3 -25 -40 4 -69 104 -103 64 -22 197 -22 259 -1 120 41 164 
+179 86 268 -33 39 -72 56 -190 86 -137 35 -189 72 -189 133 0 43 25 82 67 103 56 28 181 25 248 -5 47 -21 50 -21 62 -5 18 24 16 31 -9 48 
+-62 40 -201 56 -289 32z"/>
+        <path d="M3070 3803 c-84 -186 -155 -341 -157 -345 -2 -5 13 -8 34 -8 l38 0 39 90 39 90 194 0 194 0 41 -90 c41 -90 41 -90 78 -90 
+l38 0 -157 343 -157 342 -35 3 -35 3 -154 -338z m274 69 c42 -95 76 -175 76 -177 0 -3 -73 -5 -161 -5 -149 0 -161 1 -157 18 12 44 153 351 
+159 344 4 -4 41 -85 83 -180z"/>
+        <path d="M3780 3794 l0 -346 188 4 c226 5 274 19 358 102 66 67 94 138 94 241 0 126 -46 216 -143 280 -76 50 -153 65 -339 65 l-158 
+0 0 -346z m335 275 c147 -27 234 -126 235 -268 0 -88 -16 -135 -67 -191 -68 -76 -119 -93 -290 -98 l-143 -4 0 286 0 286 103 0 c57 0 130 -5 
+162 -11z"/>
+        <path d="M4590 4136 c0 -2 67 -157 150 -343 l149 -338 38 0 37 0 148 335 c81 184 148 338 148 342 0 4 -15 8 -33 8 l-33 0 -130 -295 
+c-71 -162 -132 -294 -135 -295 -3 0 -64 133 -135 295 l-129 295 -37 0 c-21 0 -38 -2 -38 -4z"/>
+        <path d="M5520 3795 l0 -345 35 0 35 0 0 345 0 345 -35 0 -35 0 0 -345z"/>
+        <path d="M6653 4126 c-174 -56 -274 -239 -229 -416 42 -165 171 -262 346 -262 154 1 274 73 333 201 32 69 31 227 -1 292 -37 75 -87 
+125 -160 161 -58 29 -77 33 -157 35 -55 2 -106 -3 -132 -11z m217 -62 c74 -22 152 -100 174 -174 62 -209 -81 -393 -294 -378 -172 13 -291 
+160 -262 326 30 181 198 281 382 226z"/>
+        <path d="M7290 3796 l0 -346 35 0 35 0 0 110 0 111 122 -3 122 -3 64 -90 c35 -49 70 -98 77 -108 9 -13 23 -17 50 -15 l37 3 -82 114 
+c-60 84 -78 116 -68 121 105 60 131 96 136 190 7 117 -33 188 -130 231 -47 21 -71 24 -225 27 l-173 4 0 -346z m371 256 c67 -34 84 -63 84 
+-149 0 -83 -17 -114 -81 -147 -32 -18 -61 -22 -171 -24 l-133 -4 0 178 0 177 128 -5 c106 -4 137 -8 173 -26z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="footer-contact">
+    <a href="mailto:ceo@tuxadvisor.com">ceo@tuxadvisor.com</a>
+    <a href="tel:3117289578">+57 311 728 9578</a>
+    <a href="https://www.tuxadvisor.com">www.tuxadvisor.com</a>
+  </div>
+  <div class="footer-right">
+    <p>©
